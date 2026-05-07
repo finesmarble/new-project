@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="查看产品详情，了解独特的艺术作品">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="产品详情 - ART Store">
+  <meta property="og:type" content="product">
+  <title>产品详情 - ART Store</title>
+  <link rel="canonical" href="https://your-domain.com/product.html">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .product-detail-section {
+      padding: 140px var(--spacing) 6rem;
+    }
+    .breadcrumb {
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+      color: var(--color-light);
+    }
+    .breadcrumb a {
+      color: var(--color-medium);
+    }
+    .breadcrumb a:hover {
+      color: var(--color-black);
+    }
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .product-detail-image {
+      width: 100%;
+      height: 600px;
+      background: var(--color-lightest);
+    }
+    .product-detail-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-detail-info {
+      padding: 2rem 0;
+    }
+    .product-detail-info .category {
+      font-size: 0.85rem;
+      color: var(--color-light);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .product-detail-info h1 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--color-black);
+      margin: 1rem 0;
+    }
+    .product-detail-info .price {
+      font-size: 1.5rem;
+      color: var(--color-black);
+      margin-bottom: 2rem;
+    }
+    .product-detail-info .description {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--color-medium);
+      margin-bottom: 2rem;
+    }
+    .product-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .product-meta {
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-lightest);
+    }
+    .product-meta p {
+      margin-bottom: 0.75rem;
+      color: var(--color-medium);
+    }
+    .product-meta strong {
+      color: var(--color-black);
+    }
+    .related-products {
+      padding: 6rem var(--spacing);
+      background: var(--color-lightest);
+    }
+    @media (max-width: 768px) {
+      .product-detail-section {
+        padding: 120px var(--spacing) 4rem;
+      }
+      .product-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .product-detail-image {
+        height: 400px;
+      }
+      .product-detail-info h1 {
+        font-size: 2rem;
+      }
+      .product-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">ART STORE</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-list" id="navList">
+        <li><a href="/">首页</a></li>
+        <li><a href="/products.html">作品</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/contact.html">联系</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="product-detail-section">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="/">首页</a> / <a href="/products.html">作品</a> / <span id="breadcrumbProduct">产品详情</span>
+        </nav>
+        <div class="product-detail-grid" id="productDetail">
+        </div>
+      </div>
+    </section>
+
+    <section class="related-products">
+      <div class="container">
+        <div class="section-header">
+          <h2>相关作品</h2>
+          <p>您可能也会喜欢</p>
+        </div>
+        <div class="product-grid" id="relatedProducts">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>ART Store</h4>
+          <p>发现独特的艺术与设计作品</p>
+        </div>
+        <div class="footer-section">
+          <h4>快速链接</h4>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/products.html">作品</a></li>
+            <li><a href="/about.html">关于我们</a></li>
+            <li><a href="/contact.html">联系</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>联系方式</h4>
+          <p>邮箱: info@artstore.com</p>
+          <p>电话: +86 123 4567 8900</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 ART Store. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script>
+    function loadRelatedProducts() {
+      const container = document.getElementById('relatedProducts');
+      if (!container) return;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = parseInt(urlParams.get('id'));
+      const product = products.find(p => p.id === productId);
+
+      if (!product) return;
+
+      const related = products.filter(p => p.id !== productId && p.category === product.category).slice(0, 4);
+      
+      if (related.length === 0) {
+        container.innerHTML = products.slice(0, 4).map(p => `
+          <article class="product-card">
+            <a href="/product.html?id=${p.id}">
+              <div class="product-image">
+                <img src="${p.image}" alt="${p.name}" loading="lazy">
+              </div>
+              <div class="product-info">
+                <span class="category">${getCategoryName(p.category)}</span>
+                <h3>${p.name}</h3>
+                <span class="price">${p.price}</span>
+              </div>
+            </a>
+          </article>
+        `).join('');
+      } else {
+        container.innerHTML = related.map(p => `
+          <article class="product-card">
+            <a href="/product.html?id=${p.id}">
+              <div class="product-image">
+                <img src="${p.image}" alt="${p.name}" loading="lazy">
+              </div>
+              <div class="product-info">
+                <span class="category">${getCategoryName(p.category)}</span>
+                <h3>${p.name}</h3>
+                <span class="price">${p.price}</span>
+              </div>
+            </a>
+          </article>
+        `).join('');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadRelatedProducts();
+      
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = parseInt(urlParams.get('id'));
+      const product = products.find(p => p.id === productId);
+      if (product) {
+        document.getElementById('breadcrumbProduct').textContent = product.name;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="了解ART Store的故事，我们致力于发现和推广独特的艺术作品，连接艺术家与艺术爱好者">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="关于我们 - ART Store">
+  <meta property="og:description" content="了解ART Store的故事">
+  <meta property="og:type" content="website">
+  <title>关于我们 - ART Store</title>
+  <link rel="canonical" href="https://your-domain.com/about.html">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .page-hero {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--color-black);
+      color: var(--color-white);
+      padding: 140px var(--spacing) var(--spacing);
+    }
+    .page-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+    .page-hero p {
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .about-section {
+      padding: 6rem var(--spacing);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-image {
+      width: 100%;
+      height: 500px;
+      background: var(--color-lightest);
+    }
+    .about-text h2 {
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--color-black);
+      margin-bottom: 1.5rem;
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--color-medium);
+      margin-bottom: 1.5rem;
+    }
+    .values-section {
+      background: var(--color-lightest);
+      padding: 6rem var(--spacing);
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    .value-card {
+      text-align: center;
+      padding: 2rem;
+    }
+    .value-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+    .value-card h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--color-black);
+      margin-bottom: 1rem;
+    }
+    .value-card p {
+      font-size: 1rem;
+      color: var(--color-medium);
+      line-height: 1.6;
+    }
+    .team-section {
+      padding: 6rem var(--spacing);
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    .team-card {
+      text-align: center;
+    }
+    .team-image {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: var(--color-lightest);
+      margin: 0 auto 1.5rem;
+      overflow: hidden;
+    }
+    .team-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .team-card h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--color-black);
+      margin-bottom: 0.5rem;
+    }
+    .team-card p {
+      font-size: 0.9rem;
+      color: var(--color-medium);
+    }
+    @media (max-width: 768px) {
+      .page-hero {
+        min-height: 50vh;
+        padding: 120px var(--spacing) var(--spacing);
+      }
+      .page-hero h1 {
+        font-size: 2.5rem;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .about-image {
+        height: 350px;
+      }
+      .about-section,
+      .values-section,
+      .team-section {
+        padding: 4rem var(--spacing);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">ART STORE</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-list" id="navList">
+        <li><a href="/">首页</a></li>
+        <li><a href="/products.html">作品</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/contact.html">联系</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>关于我们</h1>
+        <p>连接艺术家与艺术爱好者，让艺术走进生活</p>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='500'%3E%3Crect fill='%23f0f0f0' width='600' height='500'/%3E%3Crect x='200' y='100' width='200' height='300' fill='%23ddd'/%3E%3C/svg%3E" alt="ART Store 工作室">
+          </div>
+          <div class="about-text">
+            <h2>我们的故事</h2>
+            <p>ART Store 成立于2020年，致力于发现和推广来自世界各地的独特艺术作品。我们相信艺术不应该只存在于博物馆和画廊，而应该走进每个人的日常生活。</p>
+            <p>我们与众多独立艺术家和设计师建立了长期合作关系，精心挑选每一件作品，确保其品质和独特性。从雕塑到画作，从装饰品到家具，我们希望为每一位艺术爱好者提供发现独特作品的机会。</p>
+            <p>每一件在 ART Store 展示的作品都经过我们的专业团队审核，确保其艺术价值和质量。我们不仅仅是销售平台，更是艺术的传播者。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="values-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>我们的价值观</h2>
+          <p>指导我们每一项决策的核心原则</p>
+        </div>
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">◇</div>
+            <h3>独特性</h3>
+            <p>我们只推荐真正独特的作品，每一件都承载着艺术家的个人视角和创作理念。</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">○</div>
+            <h3>品质</h3>
+            <p>所有作品都经过严格的质量审核，确保材料和工艺都达到最高标准。</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">△</div>
+            <h3>可持续</h3>
+            <p>我们优先选择环保材料和可持续的生产方式，为艺术和地球负责。</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">□</div>
+            <h3>透明</h3>
+            <p>我们提供清晰的艺术家信息和作品背景，让每一件作品的来源都可追溯。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>我们的团队</h2>
+          <p>热爱艺术的专业团队</p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%23e8e8e8' width='200' height='200'/%3E%3Ccircle cx='100' cy='80' r='40' fill='%23ccc'/%3E%3Cellipse cx='100' cy='180' rx='60' ry='40' fill='%23ccc'/%3E%3C/svg%3E" alt="张明">
+            </div>
+            <h3>张明</h3>
+            <p>创始人 & 艺术总监</p>
+          </div>
+          <div class="team-card">
+            <div class="team-image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%23e8e8e8' width='200' height='200'/%3E%3Ccircle cx='100' cy='80' r='40' fill='%23ccc'/%3E%3Cellipse cx='100' cy='180' rx='60' ry='40' fill='%23ccc'/%3E%3C/svg%3E" alt="李华">
+            </div>
+            <h3>李华</h3>
+            <p>策展总监</p>
+          </div>
+          <div class="team-card">
+            <div class="team-image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%23e8e8e8' width='200' height='200'/%3E%3Ccircle cx='100' cy='80' r='40' fill='%23ccc'/%3E%3Cellipse cx='100' cy='180' rx='60' ry='40' fill='%23ccc'/%3E%3C/svg%3E" alt="王芳">
+            </div>
+            <h3>王芳</h3>
+            <p>运营总监</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>ART Store</h4>
+          <p>发现独特的艺术与设计作品</p>
+        </div>
+        <div class="footer-section">
+          <h4>快速链接</h4>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/products.html">作品</a></li>
+            <li><a href="/about.html">关于我们</a></li>
+            <li><a href="/contact.html">联系</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>联系方式</h4>
+          <p>邮箱: info@artstore.com</p>
+          <p>电话: +86 123 4567 8900</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 ART Store. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

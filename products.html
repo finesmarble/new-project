@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="浏览我们精选的艺术作品与设计产品，包括雕塑、画作、装饰品和设计家具">
+  <meta name="keywords" content="艺术作品, 设计产品, 雕塑, 画作, 装饰品, 家具">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="作品列表 - ART Store">
+  <meta property="og:description" content="浏览我们精选的艺术作品与设计产品">
+  <meta property="og:type" content="website">
+  <title>作品列表 - ART Store</title>
+  <link rel="canonical" href="https://your-domain.com/products.html">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .page-header {
+      padding: 140px var(--spacing) 60px;
+      text-align: center;
+      background: var(--color-lightest);
+    }
+    .page-header h1 {
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--color-black);
+      margin-bottom: 1rem;
+    }
+    .page-header p {
+      font-size: 1.1rem;
+      color: var(--color-medium);
+    }
+    .filters {
+      padding: 3rem var(--spacing);
+      text-align: center;
+    }
+    .filter-btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      margin: 0.5rem;
+      border: 1px solid var(--color-gray);
+      background: transparent;
+      color: var(--color-gray);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--color-black);
+      border-color: var(--color-black);
+      color: var(--color-white);
+    }
+    .products-section {
+      padding: 0 var(--spacing) 6rem;
+    }
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .product-detail-image {
+      width: 100%;
+      height: 600px;
+      background: var(--color-lightest);
+    }
+    .product-detail-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-detail-info {
+      padding: 2rem 0;
+    }
+    .product-detail-info .category {
+      font-size: 0.85rem;
+      color: var(--color-light);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .product-detail-info h1 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--color-black);
+      margin: 1rem 0;
+    }
+    .product-detail-info .price {
+      font-size: 1.5rem;
+      color: var(--color-black);
+      margin-bottom: 2rem;
+    }
+    .product-detail-info .description {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--color-medium);
+      margin-bottom: 2rem;
+    }
+    .product-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .product-meta {
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-lightest);
+    }
+    .product-meta p {
+      margin-bottom: 0.75rem;
+      color: var(--color-medium);
+    }
+    .product-meta strong {
+      color: var(--color-black);
+    }
+    @media (max-width: 768px) {
+      .page-header {
+        padding: 120px var(--spacing) 40px;
+      }
+      .page-header h1 {
+        font-size: 2rem;
+      }
+      .product-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .product-detail-image {
+        height: 400px;
+      }
+      .product-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">ART STORE</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-list" id="navList">
+        <li><a href="/">首页</a></li>
+        <li><a href="/products.html">作品</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/contact.html">联系</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>作品列表</h1>
+        <p>探索来自世界各地的精选艺术作品</p>
+      </div>
+    </section>
+
+    <section class="filters">
+      <div class="container">
+        <button class="filter-btn active" data-category="all">全部</button>
+        <button class="filter-btn" data-category="sculpture">雕塑</button>
+        <button class="filter-btn" data-category="painting">画作</button>
+        <button class="filter-btn" data-category="decoration">装饰</button>
+        <button class="filter-btn" data-category="furniture">家具</button>
+      </div>
+    </section>
+
+    <section class="products-section container">
+      <div class="product-grid" id="allProducts">
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>ART Store</h4>
+          <p>发现独特的艺术与设计作品</p>
+        </div>
+        <div class="footer-section">
+          <h4>快速链接</h4>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/products.html">作品</a></li>
+            <li><a href="/about.html">关于我们</a></li>
+            <li><a href="/contact.html">联系</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>联系方式</h4>
+          <p>邮箱: info@artstore.com</p>
+          <p>电话: +86 123 4567 8900</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 ART Store. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const category = this.dataset.category;
+        const url = new URL(window.location);
+        if (category === 'all') {
+          url.searchParams.delete('category');
+        } else {
+          url.searchParams.set('category', category);
+        }
+        window.history.pushState({}, '', url);
+        loadAllProducts(category === 'all' ? null : category);
+      });
+    });
+  </script>
+</body>
+</html>

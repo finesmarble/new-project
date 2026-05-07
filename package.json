@@ -1,0 +1,13 @@
+{
+  "name": "art-store",
+  "version": "1.0.0",
+  "description": "Art & Design Shopping Website",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
